@@ -51,7 +51,7 @@ https://notforxelite.github.io/minesweeper/
 
 # Image
 
-![screenshot](screenshot1.png)
+![screenshot](screenshoot1.png)
 
 # Thank you
 
