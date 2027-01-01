@@ -87,3 +87,8 @@ h1 {
 	background:#6c7080;
 	cursor:pointer;
 }
+
+#reset:hover, #reset:active {
+	background:#45475a;
+	cursor:pointer;
+}
