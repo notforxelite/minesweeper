@@ -43,12 +43,13 @@ const boxes = document.querySelectorAll(".box");
 
 function revealBox(i) {
   const box = boxes[i];
+	if (box.classList.contains("flag")) return;
   if (box.classList.contains("r")) return;
   box.classList.add("r");
 
   if (mines.includes(i)) {
     box.classList.add("mine");
-    box.textContent = "💣";
+    box.textContent = "\u{1F4A3}";
     return;
   }
 
@@ -72,7 +73,24 @@ function revealAround(index) {
     }
   }
 }
+function toggleFlag(i) {
+	const box = boxes[i];
+	if (box.classList.contains("r")) return;
+
+	if (box.classList.contains("flag")) {
+		box.classList.remove("flag");
+		box.textContent = "";
+	} else {
+		box.classList.add("flag");
+		box.textContent = "\u{1F6A9}";
+	}
+}
+
 
 boxes.forEach((box, i) => {
-  box.addEventListener("click", () => revealBox(i));
+	box.addEventListener("click", () => revealBox(i));
+	box.addEventListener("contextmenu", (e) => {
+		e.preventDefault();
+		toggleFlag(i);
+	});
 });
