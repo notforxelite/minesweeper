@@ -27,4 +27,52 @@ function countNeighbors(index) {
   let count = 0;
 
   for (let r = row - 1; r <= row + 1; r++) {
-    for (let c = col - 1; c <=
+    for (let c = col - 1; c <= col + 1; c++) {
+      if (r < 0 || r >= size || c < 0 || c >= size) continue;
+      if (r === row && c === col) continue;
+      if (mines.includes(r * size + c)) count++;
+    }
+  }
+  return count;
+}
+
+createBoard();
+placeMines();
+
+const boxes = document.querySelectorAll(".box");
+
+function revealBox(i) {
+  const box = boxes[i];
+  if (box.classList.contains("r")) return;
+  box.classList.add("r");
+
+  if (mines.includes(i)) {
+    box.classList.add("mine");
+    box.textContent = "💣";
+    return;
+  }
+
+  const n = countNeighbors(i);
+  if (n > 0) {
+    box.textContent = n;
+    box.classList.add("n" + n);
+  } else {
+    revealAround(i);
+  }
+}
+
+function revealAround(index) {
+  const row = Math.floor(index / size);
+  const col = index % size;
+
+  for (let r = row - 1; r <= row + 1; r++) {
+    for (let c = col - 1; c <= col + 1; c++) {
+      if (r < 0 || r >= size || c < 0 || c >= size) continue;
+      revealBox(r * size + c);
+    }
+  }
+}
+
+boxes.forEach((box, i) => {
+  box.addEventListener("click", () => revealBox(i));
+});
