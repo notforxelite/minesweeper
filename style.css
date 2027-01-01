@@ -50,4 +50,40 @@ h1 {
 	background:#313131;
 	border:0.2em solid #444;
 	border-radius:0.2em;
+	display:grid;
+	grid-template-columns: repeat(9, 1fr);
+	grid-template-rows: repeat(9, 1fr);
+}
+
+.box{
+	background:#585b70;
+	border: 0.1em solid #1e1e2e;
+	border-radius: 0.15em;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	font-weight:bold;
+	font-size:1.1em;
+}
+
+.box.r{
+	background:#313131;
+	border-color:#28283a;
+}
+
+.n1, .n2, .n3, .n4, .n5, .n6, .n7, .n8 {
+	color:#cdcdff;
+}
+
+.box.mine{
+	background:#f3aaaa;
+}
+
+.box.flag{
+	font-size:0.9em;
+}
+
+.box:not(.r):hover, .box:not(.r):active{
+	background:#6c7080;
+	cursor:pointer;
 }
