@@ -3,6 +3,7 @@ const board = document.getElementById("board");
 const size = 9;
 const mineCount = 10;
 let mines = [];
+let gameOver = false;
 
 function createBoard() {
   for (let i = 0; i < size * size; i++) {
@@ -39,9 +40,10 @@ function countNeighbors(index) {
 createBoard();
 placeMines();
 
-const boxes = document.querySelectorAll(".box");
+let boxes = document.querySelectorAll(".box");
 
 function revealBox(i) {
+	if (gameOver) return;
   const box = boxes[i];
 	if (box.classList.contains("flag")) return;
   if (box.classList.contains("r")) return;
@@ -50,6 +52,7 @@ function revealBox(i) {
   if (mines.includes(i)) {
     box.classList.add("mine");
     box.textContent = "\u{1F4A3}";
+	  endGame();
     return;
   }
 
@@ -74,6 +77,7 @@ function revealAround(index) {
   }
 }
 function toggleFlag(i) {
+	if (gameOver) return;
 	const box = boxes[i];
 	if (box.classList.contains("r")) return;
 
@@ -86,11 +90,36 @@ function toggleFlag(i) {
 	}
 }
 
+function endGame () {
+	gameOver = true;
+	mines.forEach(m => {
 
-boxes.forEach((box, i) => {
-	box.addEventListener("click", () => revealBox(i));
-	box.addEventListener("contextmenu", (e) => {
-		e.preventDefault();
-		toggleFlag(i);
+boxes[m].classList.remove("flag");
+boxes[m].classList.add("r", "mine");
+boxes[m].textContent = "\u{1F4A3}";
 	});
-});
+}
+
+
+function addListeners() {
+	boxes.forEach((box, i) => {
+		box.addEventListener("click", () => revealBox(i));
+		box.addEventListener("contextmenu", (e) => {
+			e.preventDefault();
+			toggleFlag(i);
+		});
+	});
+}
+
+function resetGame() {
+	board.innerHTML = "";
+	mines = [];
+	gameOver = false;
+	createBoard();
+	placeMines();
+	boxes = document.querySelectorAll(".box");
+	addListeners();
+}
+
+document.getElementById("reset").addEventListener("click", resetGame);
+addListeners();
